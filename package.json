@@ -1,9 +1,9 @@
 {
-  "name": "idm-clone",
+  "name": "fast-download",
   "version": "1.0.0",
-  "description": "Full-featured Internet Download Manager clone with multi-threaded segmented downloads, pause/resume, queues, scheduler, site grabber, batch downloads, speed limiter, clipboard watcher, and browser extension bridge.",
+  "description": "Multi-threaded Windows desktop download manager with segmented HTTP/HTTPS downloads, pause/resume, queues, scheduler, site grabber, batch downloads, speed limiter, clipboard watcher, and browser extension bridge.",
   "main": "dist-electron/main/index.js",
-  "author": "IDM Clone",
+  "author": "fast download",
   "license": "MIT",
   "scripts": {
     "dev:renderer": "vite",
