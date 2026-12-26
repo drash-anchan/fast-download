@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>fast download</title>
+    <style>
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 12px;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        font-size: 12px;
+        color: #1e293b;
+        background: #f8fafc;
+      }
+      h3 {
+        margin: 0 0 8px;
+        font-size: 14px;
+        color: #0f62c9;
+      }
+      label {
+        display: block;
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      input[type='text'],
+      input[type='number'] {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 3px;
+        padding: 5px 7px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      button {
+        margin-top: 12px;
+        width: 100%;
+        padding: 7px;
+        border: none;
+        border-radius: 4px;
+        background: #0f62c9;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #status {
+        margin-top: 8px;
+        font-size: 11px;
+        color: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>fast download Bridge</h3>
+    <label>Port <input id="port" type="number" value="41923" /></label>
+    <label>Bridge Token <input id="token" type="text" placeholder="Paste from Options → Browser" /></label>
+    <div class="row">
+      <input id="intercept" type="checkbox" />
+      <span>Auto-intercept browser downloads</span>
+    </div>
+    <button id="save">Save & Test Connection</button>
+    <div id="status">Checking connection...</div>
+    <script src="popup.js"></script>
+  </body>
+</html>
