@@ -208,7 +208,7 @@ export function classifyGrabberType(ext: string): GrabberLink['type'] {
 }
 
 /**
- * Expands IDM-style batch wildcard patterns:
+ * Expands batch wildcard patterns:
  *   https://example.com/file_[001-010].jpg  -> 10 URLs zero-padded to width 3
  *   https://example.com/part_[a-d].zip      -> 4 URLs
  */
