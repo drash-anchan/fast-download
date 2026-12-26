@@ -1,0 +1,22 @@
+appId: com.fastdownload.app
+productName: fast download
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - browser-extension/**/*
+  - package.json
+asar: true
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+    - target: dir
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-portable.${ext}"
+extraResources:
+  - from: browser-extension
+    to: browser-extension
