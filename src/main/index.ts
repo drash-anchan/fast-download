@@ -613,7 +613,7 @@ function registerIpcHandlers(): void {
 }
 
 async function bootstrap(): Promise<void> {
-  const defaultDlDir = path.join(app.getPath('downloads'), 'fast download');
+  const defaultDlDir = app.getPath('downloads');
   store = new JsonStore(app.getPath('userData'), defaultDlDir);
 
   globalLimiter = new TokenBucketLimiter(
