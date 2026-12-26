@@ -51,7 +51,7 @@ export function ProgressDialog({ item, onClose, onPause, onResume, onCancel, onU
           </button>
         </div>
 
-        {/* Classic IDM Tabs */}
+        {/* Tabs */}
         <div className="flex border-b border-slate-200 bg-slate-50/70 px-3 pt-1 dark:border-slate-700 dark:bg-slate-800/60">
           {[
             { id: 'status', label: 'Download status' },
