@@ -43,7 +43,7 @@ export function createDefaultSettings(baseDownloadDir?: string): AppSettings {
     bridgePort: 41923,
     bridgeToken: crypto.randomBytes(12).toString('hex'),
     bridgeEnabled: true,
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) IDM-Clone/1.0',
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) fast-download/1.0',
     proxy: {
       enabled: false,
       host: '',
