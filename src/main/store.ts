@@ -18,8 +18,8 @@ export interface PersistedState {
 }
 
 export function createDefaultSettings(baseDownloadDir?: string): AppSettings {
-  const downloadsRoot = baseDownloadDir || path.join(os.homedir(), 'Downloads', 'fast download');
-  const tempDir = path.join(downloadsRoot, '.temp');
+  const downloadsRoot = baseDownloadDir || path.join(os.homedir(), 'Downloads');
+  const tempDir = path.join(os.tmpdir(), 'fast-download-temp');
   return {
     theme: 'dark',
     defaultSaveDir: downloadsRoot,
@@ -51,7 +51,7 @@ export function createDefaultSettings(baseDownloadDir?: string): AppSettings {
     },
     categories: DEFAULT_CATEGORY_RULES.map((rule) => ({
       ...rule,
-      saveDir: path.join(downloadsRoot, rule.category),
+      saveDir: downloadsRoot,
     })),
   };
 }
