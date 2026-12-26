@@ -143,7 +143,7 @@ describe('DownloadEngine integration', () => {
     const saveDir = path.join(tmpRoot, 'save-multi');
     const tempDir = path.join(tmpRoot, 'temp-multi');
     const engine = new DownloadEngine({
-      userAgent: 'IDM-Clone-Test',
+      userAgent: 'fast-download-test',
       globalLimiter: new TokenBucketLimiter(0),
     });
     const item = makeTestItem(`${baseUrl}/range-file.bin`, saveDir, tempDir, 'multi.bin', 4);
@@ -165,7 +165,7 @@ describe('DownloadEngine integration', () => {
     const saveDir = path.join(tmpRoot, 'save-redir');
     const tempDir = path.join(tmpRoot, 'temp-redir');
     const engine = new DownloadEngine({
-      userAgent: 'IDM-Clone-Test',
+      userAgent: 'fast-download-test',
       globalLimiter: new TokenBucketLimiter(0),
     });
     const item = makeTestItem(`${baseUrl}/redirect`, saveDir, tempDir, 'redir.bin', 4);
@@ -185,7 +185,7 @@ describe('DownloadEngine integration', () => {
     const saveDir = path.join(tmpRoot, 'save-norange');
     const tempDir = path.join(tmpRoot, 'temp-norange');
     const engine = new DownloadEngine({
-      userAgent: 'IDM-Clone-Test',
+      userAgent: 'fast-download-test',
       globalLimiter: new TokenBucketLimiter(0),
     });
     const item = makeTestItem(`${baseUrl}/no-range.bin`, saveDir, tempDir, 'norange.bin', 8);
@@ -206,7 +206,7 @@ describe('DownloadEngine integration', () => {
     const saveDir = path.join(tmpRoot, 'save-cd');
     const tempDir = path.join(tmpRoot, 'temp-cd');
     const engine = new DownloadEngine({
-      userAgent: 'IDM-Clone-Test',
+      userAgent: 'fast-download-test',
       globalLimiter: new TokenBucketLimiter(0),
     });
     const item = makeTestItem(`${baseUrl}/api/blob/999`, saveDir, tempDir, '999', 4);
