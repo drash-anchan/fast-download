@@ -33,7 +33,7 @@ async function sendToIdm(url, fileName, description) {
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
-    id: 'idm-clone-download-link',
+    id: 'fast-download-link',
     title: 'Download with fast download',
     contexts: ['link', 'image', 'video', 'audio'],
   });
@@ -45,7 +45,7 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
   try {
     await sendToIdm(targetUrl, '', 'Context menu download');
   } catch (err) {
-    console.warn('IDM Clone bridge error:', err);
+    console.warn('fast download bridge error:', err);
   }
 });
 
