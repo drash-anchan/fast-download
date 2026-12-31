@@ -52,10 +52,20 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
 chrome.downloads.onCreated.addListener(async (downloadItem) => {
   const cfg = await getConfig();
   if (!cfg.interceptDownloads) return;
+
+  // Never intercept historical downloads replayed by the browser on startup/sync
+  if (downloadItem.state !== 'in_progress') return;
+  const startedAt = downloadItem.startTime ? Date.parse(downloadItem.startTime) : Date.now();
+  if (Number.isFinite(startedAt) && Date.now() - startedAt > 10000) return;
+
   const url = downloadItem.finalUrl || downloadItem.url;
   if (!url || !/^https?:\/\//i.test(url)) return;
+
+  // Strip local directory paths so only the bare filename is sent
+  const bareName = downloadItem.filename ? downloadItem.filename.split(/[/\\]/).pop() : '';
+
   try {
-    await sendToIdm(url, downloadItem.filename || '', 'Intercepted browser download');
+    await sendToIdm(url, bareName || '', 'Intercepted browser download');
     chrome.downloads.cancel(downloadItem.id);
     chrome.downloads.erase({ id: downloadItem.id });
   } catch {
