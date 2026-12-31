@@ -1,4 +1,5 @@
 import http from 'node:http';
+import path from 'node:path';
 import type { AddDownloadRequest } from '../shared/types';
 import { isValidHttpUrl } from '../shared/utils';
 
@@ -13,6 +14,7 @@ export class ExtensionBridgeServer {
   private token: string;
   private running = false;
   private lastRequestAt?: number;
+  private readonly recentUrls = new Map<string, number>();
   private readonly handlers: BridgeHandlers;
 
   constructor(port: number, token: string, handlers: BridgeHandlers) {
@@ -71,10 +73,20 @@ export class ExtensionBridgeServer {
               res.end(JSON.stringify({ ok: false, error: 'Invalid HTTP/HTTPS URL' }));
               return;
             }
-            this.lastRequestAt = Date.now();
+            const now = Date.now();
+            const prev = this.recentUrls.get(targetUrl) ?? 0;
+            if (now - prev < 3000) {
+              res.writeHead(200, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ ok: true, skipped: 'duplicate' }));
+              return;
+            }
+            this.recentUrls.set(targetUrl, now);
+            this.lastRequestAt = now;
+            const rawName = typeof body.fileName === 'string' ? body.fileName : undefined;
+            const bareName = rawName ? path.basename(rawName.replace(/\\/g, '/')) : undefined;
             const item = await this.handlers.onAddDownload({
               url: targetUrl,
-              fileName: typeof body.fileName === 'string' ? body.fileName : undefined,
+              fileName: bareName,
               description: typeof body.description === 'string' ? body.description : 'Sent from browser extension',
               headers: body.headers && typeof body.headers === 'object' ? (body.headers as Record<string, string>) : undefined,
               startImmediately: body.startImmediately !== false,
